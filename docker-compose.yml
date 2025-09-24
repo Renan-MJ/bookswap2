@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8
+    container_name: bookswap_db
+    environment:
+      MYSQL_ROOT_PASSWORD: senha123
+      MYSQL_DATABASE: bookswap_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: bookswap_backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: root
+      DATABASE_PASSWORD: senha123
+      DATABASE_NAME: bookswap_db
+
+  frontend:
+    build: ./frontend
+    container_name: bookswap_frontend
+    ports:
+      - "19000:19000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
